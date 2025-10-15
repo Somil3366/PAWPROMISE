@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PawPromise - Rescue Stories</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body, html { margin:0; padding:0; font-family:'Poppins',sans-serif; background:#fefcf5; color:#333;}
+h1,h2,h3{margin:0;}
+a{text-decoration:none;color:inherit;}
+
+/* Header */
+header { background:#83c5be; padding:15px 30px; display:flex; justify-content:space-between; align-items:center; color:#fff; box-shadow:0 2px 8px rgba(0,0,0,0.15);}
+header h1 { font-size:26px; font-weight:600;}
+nav a { margin:0 12px; font-weight:500; color:#fff;}
+nav a:hover { text-decoration:underline; }
+
+/* Hero */
+.hero { background:linear-gradient(135deg,#f6ae2d,#3b8d99); text-align:center; padding:50px 20px; border-radius:20px; max-width:1100px; margin:30px auto; box-shadow:0 6px 20px rgba(0,0,0,0.15); color:#fff;}
+.hero h2 { font-size:32px; margin-bottom:15px;}
+.hero p { font-size:16px; max-width:700px; margin:auto; line-height:1.6; }
+
+/* Tabs */
+.filters { text-align:center; margin:25px 0;}
+.filters button { background:#f6ae2d; color:#fff; border:none; padding:10px 18px; margin:5px; border-radius:25px; cursor:pointer; font-weight:600; transition:0.3s;}
+.filters button.active, .filters button:hover { background:#3b8d99; }
+
+/* Card Grid */
+section.cards { max-width:1100px; margin:auto; padding:0 20px 40px; display:none;}
+section.cards.active { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:25px; }
+
+/* Card Styles */
+.card { background:#fff; border-radius:20px; overflow:hidden; box-shadow:0 4px 15px rgba(0,0,0,0.1); position:relative; transition:transform 0.3s, box-shadow 0.3s;}
+.card:hover { transform:translateY(-5px); box-shadow:0 8px 25px rgba(0,0,0,0.2);}
+.card img { width:100%; height:200px; object-fit:cover; transition:transform 0.3s;}
+.card:hover img { transform:scale(1.05);}
+.card-content { padding:15px;}
+.card-content h3 { color:#3b8d99; margin-bottom:8px;}
+.card-content p { font-size:14px; line-height:1.5; margin-bottom:10px;}
+.card-meta { font-size:12px; color:#555; margin-bottom:10px; }
+
+/* Like Button */
+.like-btn { position:absolute; top:12px; right:12px; background:rgba(246,174,45,0.9); border:none; color:white; padding:6px 12px; border-radius:25px; font-weight:600; cursor:pointer; transition:0.3s;}
+.like-btn.liked { background:#ff4d6d; }
+
+/* Footer */
+footer { background:#3b8d99; color:#fff; text-align:center; padding:25px 15px; margin-top:40px;}
+footer a { color:#f6ae2d; margin:0 6px; }
+
+/* Responsive */
+@media(max-width:600px){
+  .card img { height:180px;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>PawPromise</h1>
+   <nav>
+  <a href="index.html">Home</a>
+  <a href="adopt.html">Adopt</a>
+  <a href="rescue.html">Rescue</a>
+  <a href="volunteer.html">Volunteer</a>
+  <a href="map.html">Map</a>
+  <a href="stories.html">Stories</a>
+  <a href="donatio.html">Donate</a>
+  <a href="file:///Users/sakshamsinghrathore/PAWPROMISE/FRONTEND/login.html">Login</a>
+</nav>
+</header>
+
+<section class="hero">
+  <h2>Heartwarming Rescue Stories</h2>
+  <p>Discover rescued animals and their inspiring journeys. Like your favorites and filter by type to explore stories.</p>
+</section>
+
+<div class="filters">
+  <button class="active" onclick="showSection('all', this)">All</button>
+  <button onclick="showSection('dogs', this)">Dogs</button>
+  <button onclick="showSection('cats', this)">Cats</button>
+  <button onclick="showSection('others', this)">Others</button>
+</div>
+
+<!-- Sections -->
+<section id="all" class="cards active"></section>
+<section id="dogs" class="cards"></section>
+<section id="cats" class="cards"></section>
+<section id="others" class="cards"></section>
+
+<footer>
+  <p>© 2025 PawPromise | Built with ❤️ for animals</p>
+  <p>Follow us: 
+    <a href="#">Facebook</a> | 
+    <a href="#">Instagram</a> | 
+    <a href="#">Twitter</a>
+  </p>
+</footer>
+
+<script>
+const stories = [
+  {id:1, title:'Milo', type:'dog', img:'https://images.unsplash.com/photo-1558788353-f76d92427f16?w=600&q=60', date:'2025-01-01', location:'India'},
+  {id:2, title:'Poppy', type:'dog', img:'/Users/sakshamsinghrathore/Downloads/photo.jpeg', date:'2025-01-02', location:'India'},
+  {id:3, title:'Lucky', type:'dog', img:'/Users/sakshamsinghrathore/Downloads/luna.jpg', date:'2025-01-03', location:'India'},
+  {id:4, title:'Max', type:'dog', img:'/Users/sakshamsinghrathore/Downloads/lucky.jpeg', date:'2025-01-06', location:'India'},
+  
+  {id:5, title:'Bella', type:'cat', img:'https://images.unsplash.com/photo-1592194996308-7b43878e84a6?w=600&q=60', date:'2025-01-04', location:'India'},
+  {id:6, title:'Luna', type:'cat', img:'/Users/sakshamsinghrathore/Downloads/cat1.jpg', date:'2025-01-05', location:'India'},
+  {id:7, title:'Chloe', type:'cat', img:'/Users/sakshamsinghrathore/Downloads/images.jpeg', date:'2025-01-06', location:'India'},
+  {id:8, title:'Simba', type:'cat', img:'/Users/sakshamsinghrathore/Downloads/cat4.jpeg', date:'2025-01-07', location:'India'},
+
+  {id:9, title:'Shadow', type:'other', img:'/Users/sakshamsinghrathore/Downloads/dog.jpg', date:'2025-01-08', location:'India'},
+  {id:10, title:'Coco', type:'other', img:'/Users/sakshamsinghrathore/Downloads/new.jpeg', date:'2025-01-09', location:'India'},
+  {id:11, title:'Rocky', type:'other', img:'/Users/sakshamsinghrathore/Downloads/dog1.jpeg', date:'2025-01-10', location:'India'},
+  {id:12, title:'Nemo', type:'other', img:'/Users/sakshamsinghrathore/Downloads/cat2.jpeg', date:'2025-01-11', location:'India'}
+];
+
+function renderCards(){
+  const allSection = document.getElementById('all');
+  const dogsSection = document.getElementById('dogs');
+  const catsSection = document.getElementById('cats');
+  const othersSection = document.getElementById('others');
+
+  allSection.innerHTML = dogsSection.innerHTML = catsSection.innerHTML = othersSection.innerHTML = '';
+
+  stories.forEach(s => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <img src="${s.img}" alt="${s.title}">
+      <button class="like-btn" onclick="toggleLike(this)">❤️ Like</button>
+      <div class="card-content">
+        <h3>${s.title}</h3>
+        <div class="card-meta">${s.date} | ${s.location} | ${s.type}</div>
+      </div>`;
+
+    allSection.appendChild(card);
+    if(s.type==='dog') dogsSection.appendChild(card.cloneNode(true));
+    if(s.type==='cat') catsSection.appendChild(card.cloneNode(true));
+    if(s.type==='other') othersSection.appendChild(card.cloneNode(true));
+  });
+}
+
+// Show section based on tab
+function showSection(id, btn){
+  document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('section.cards').forEach(sec=>sec.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+// Like button toggle
+function toggleLike(btn){
+  btn.classList.toggle('liked');
+  btn.textContent = btn.classList.contains('liked') ? '❤️ Liked' : '❤️ Like';
+}
+
+// Initial render
+renderCards();
+</script>
+
+</body>
+</html>

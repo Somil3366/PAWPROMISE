@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UPI Donation - PawPromise</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #fceabb, #f8b500);
+  color: #333;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* --- NAVIGATION BAR --- */
+nav {
+  width: 100%;
+  background: #83c5be;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-left a {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.nav-right {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  margin: 8px 15px;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #f8b500;
+}
+
+/* --- MAIN CONTAINER --- */
+.container {
+  width: 100%;
+  max-width: 500px;
+  background: rgba(255,255,255,0.95);
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  text-align: center;
+  margin: 40px 15px;
+}
+
+h2 {
+  color: #83c5be;
+  margin-bottom: 25px;
+  text-shadow: 1px 1px 4px #fff;
+}
+
+label {
+  display: block;
+  margin: 15px 0 5px;
+  font-weight: 500;
+  text-align: left;
+}
+
+input[type="text"], input[type="number"] {
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+}
+input:focus { border-color: #2c7a7b; outline: none; }
+
+/* --- UPI OPTIONS --- */
+.upi-options {
+  display: flex;
+  justify-content: space-between;
+  margin: 20px 0;
+}
+
+.upi-option {
+  flex: 1 1 30%;
+  background: #f6ae2d;
+  color: #fff;
+  padding: 12px;
+  margin: 0 5px;
+  border-radius: 15px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.upi-option:hover { background: #ffb84d; }
+
+/* --- QR CODE + IMAGE --- */
+#qr-code, #qr-image {
+  display: none;
+  margin: 20px auto;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 15px;
+  background: #fff;
+  width: 200px;
+  height: 200px;
+  object-fit: contain;
+}
+
+/* --- BUTTONS --- */
+button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  font-weight: 600;
+  border-radius: 15px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button.confirm {
+  background: #2c7a7b;
+  color: #fff;
+  margin-top: 15px;
+}
+
+button.confirm:hover { background: #1b5557; }
+
+button.back {
+  background: #ccc;
+  color: #333;
+  margin-top: 10px;
+}
+
+button.back:hover {
+  background: #999;
+  color: #fff;
+}
+
+/* --- PAYMENT DETAILS --- */
+#payment-details {
+  margin-top: 20px;
+  display: none;
+  background: #f0f0f0;
+  padding: 15px;
+  border-radius: 12px;
+  text-align: left;
+}
+
+#payment-details p {
+  margin: 5px 0;
+  font-weight: 500;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 600px) {
+  nav {
+    flex-direction: column;
+    text-align: center;
+  }
+  .nav-right {
+    justify-content: center;
+  }
+  .nav-right a {
+    margin: 8px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🌐 NAVIGATION BAR -->
+<nav>
+  <div class="nav-left">
+    <a href="index.html">🏠 PawPromise</a>
+  </div>
+  <div class="nav-right">
+    <a href="index.html">Home</a>
+    <a href="adopt.html">Adopt</a>
+    <a href="rescue.html">Rescue</a>
+    <a href="volunteer.html">Volunteer</a>
+    <a href="map.html">Map</a>
+    <a href="stories.html">Stories</a>
+   <a href="file:///Users/sakshamsinghrathore/PAWPROMISE/FRONTEND/login.html">Login</a>
+  </div>
+</nav>
+
+<!-- 💸 UPI DONATION FORM -->
+<div class="container">
+  <h2>Donate via UPI</h2>
+
+  <label for="amount">Amount (₹):</label>
+  <input type="number" id="amount" placeholder="100" min="1">
+
+  <label for="note">Transaction Note:</label>
+  <input type="text" id="note" placeholder="Donation for PawPromise">
+
+  <div class="upi-options">
+    <div class="upi-option" onclick="selectUPI('phonepe@upi','PhonePe')">PhonePe</div>
+    <div class="upi-option" onclick="selectUPI('paytm@upi','Paytm')">Paytm</div>
+    <div class="upi-option" onclick="selectUPI('gpay@upi','Google Pay')">Google Pay</div>
+  </div>
+
+  <!-- 🔳 Generated QR -->
+  <canvas id="qr-code"></canvas>
+
+  <!-- 🖼️ Your Own QR Image -->
+  <img id="qr-image" src="/Users/sakshamsinghrathore/Downloads/WhatsApp Image 2025-10-14 at 11.27.10 PM.jpeg" alt="Your UPI QR Code">
+
+  <button class="confirm" onclick="confirmPayment()">Confirm Payment</button>
+  <button class="back" onclick="goBack()">⬅ Back</button>
+
+  <div id="payment-details">
+    <p><strong>UPI ID:</strong> <span id="show-upi"></span></p>
+    <p><strong>Amount:</strong> ₹<span id="show-amount"></span></p>
+    <p><strong>Note:</strong> <span id="show-note"></span></p>
+    <p><strong>Date & Time:</strong> <span id="show-datetime"></span></p>
+    <p><strong>Status:</strong> <span id="show-status"></span></p>
+  </div>
+</div>
+
+<script>
+let qr;
+let selectedUPI = '';
+let selectedUPIName = '';
+
+function selectUPI(upiId, name){
+  selectedUPI = upiId;
+  selectedUPIName = name;
+  const amount = document.getElementById('amount').value.trim() || '100';
+  const note = document.getElementById('note').value.trim() || 'Donation';
+  const upiUrl = `upi://pay?pa=${upiId}&pn=PawPromise&am=${amount}&cu=INR&tn=${encodeURIComponent(note)}`;
+  
+  // Show generated QR instead of image
+  document.getElementById('qr-image').style.display = 'none';
+  document.getElementById('qr-code').style.display = 'block';
+  
+  if(!qr){
+    qr = new QRious({ element: document.getElementById('qr-code'), size: 200 });
+  }
+  qr.value = upiUrl;
+}
+
+function confirmPayment(){
+  const amount = document.getElementById('amount').value.trim();
+  const note = document.getElementById('note').value.trim() || 'Donation';
+  if(!selectedUPI){ alert('Select a UPI option first'); return; }
+  if(!amount){ alert('Enter amount'); return; }
+
+  const now = new Date();
+  document.getElementById('show-upi').innerText = `${selectedUPIName} (${selectedUPI})`;
+  document.getElementById('show-amount').innerText = amount;
+  document.getElementById('show-note').innerText = note;
+  document.getElementById('show-datetime').innerText = now.toLocaleString();
+  document.getElementById('show-status').innerText = 'Success ✅';
+  document.getElementById('payment-details').style.display = 'block';
+}
+
+function goBack(){
+  if (document.referrer) {
+    window.history.back();
+  } else {
+    window.location.href = 'index.html';
+  }
+}
+
+// Optional: You can display your own static QR when page loads
+window.addEventListener('load', () => {
+  document.getElementById('qr-image').style.display = 'block';
+});
+</script>
+
+</body>
+</html>

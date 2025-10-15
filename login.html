@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PawPromise | Login</title>
+  <link href="https://cdn-icons-png.flaticon.com/512/616/616408.png" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #fff8f0;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    header {
+      background: linear-gradient(90deg, #83c5be, #f6ae2d);
+      padding: 16px;
+      color: #fff;
+      text-align: center;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .container {
+      flex-grow: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .login-form {
+      background-color: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      padding: 40px;
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .login-form:hover {
+      transform: translateY(-5px);
+    }
+
+    .logo {
+      width: 90px;
+      height: 90px;
+      margin-bottom: 15px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+      border: 3px solid #f6ae2d;
+    }
+
+    .login-form h2 {
+      color: #5e503f;
+      margin-bottom: 25px;
+      font-size: 26px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 14px;
+      margin: 12px 0;
+      border-radius: 12px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+      transition: all 0.2s ease;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: #83c5be;
+      box-shadow: 0 0 8px rgba(131,197,190,0.4);
+    }
+
+    .btn {
+      background-color: #f6ae2d;
+      color: #fff;
+      padding: 14px 0;
+      border: none;
+      border-radius: 20px;
+      font-size: 16px;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 20px;
+      transition: background 0.3s ease;
+      font-weight: 600;
+    }
+
+    .btn:hover {
+      background-color: #ffb84d;
+    }
+
+    .forgot-password {
+      display: block;
+      margin-top: 12px;
+      font-size: 14px;
+      color: #83c5be;
+      text-decoration: none;
+    }
+
+    .forgot-password:hover {
+      text-decoration: underline;
+    }
+
+    .register-link {
+      display: block;
+      margin-top: 18px;
+      font-size: 14px;
+      color: #5e503f;
+    }
+
+    .register-link a {
+      color: #f6ae2d;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .register-link a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      padding: 10px 0;
+      background-color: #f6ae2d;
+      color: #fff;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+    }
+  </style>
+</head>
+<body>
+  <header>PawPromise Login</header>
+
+  <div class="container">
+    <div class="login-form">
+      <img src="https://cdn-icons-png.flaticon.com/512/616/616408.png" alt="PawPromise Logo" class="logo" />
+
+      <h2>Welcome Back!</h2>
+
+      <!-- Login Form -->
+      <form id="loginForm">
+        <input type="email" name="email" class="form-input" placeholder="Enter your email" required>
+        <input type="password" name="password" class="form-input" placeholder="Enter your password" required>
+        <button type="submit" class="btn">Login</button>
+      </form>
+
+      <a href="#" class="forgot-password">Forgot Password?</a>
+
+      <div class="register-link">
+        Don’t have an account? <a href="register.html">Register here</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>© 2025 PawPromise | All Rights Reserved 🐾</footer>
+
+  <script>
+    // Simple front-end "login" redirect
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault(); // prevent actual form submission
+      // Optionally, validate email/password here
+      window.location.href = 'file:///Users/sakshamsinghrathore/PAWPROMISE/index.html'; // redirect to home page
+    });
+  </script>
+</body>
+</html>

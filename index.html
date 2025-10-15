@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PawPromise - Every Paw Deserves a Tomorrow</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background-color: #fff8f0;
+      color: #333;
+    }
+
+    /* Header and Navbar */
+    header {
+      background-color: #83c5be;
+      padding: 10px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo img {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      background-color: white;
+      padding: 5px;
+    }
+
+    .logo h1 {
+      color: #fff;
+      font-size: 26px;
+      letter-spacing: 1px;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      position: relative;
+      transition: 0.3s;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      width: 0;
+      height: 2px;
+      left: 0;
+      bottom: -4px;
+      background-color: #f6ae2d;
+      transition: 0.3s;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    nav a:hover {
+      color: #ffe8c2;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 120px 20px;
+      background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+        url('https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+      color: white;
+    }
+
+    .hero h2 {
+      font-size: 48px;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 6px #000;
+    }
+
+    .hero p {
+      font-size: 20px;
+      margin-bottom: 20px;
+      text-shadow: 1px 1px 4px #000;
+    }
+
+    .hero a {
+      background-color: #f6ae2d;
+      color: #fff;
+      padding: 12px 25px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background 0.3s;
+    }
+
+    .hero a:hover {
+      background-color: #ffb84d;
+    }
+
+    /* Features Section */
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+      padding: 60px 20px;
+    }
+
+    .feature-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      width: 280px;
+      text-align: center;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+    }
+
+    .feature-card h3 {
+      color: #5e503f;
+      margin-bottom: 10px;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #5e503f;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      nav {
+        justify-content: center;
+      }
+
+      .hero h2 {
+        font-size: 32px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="https://cdn-icons-png.flaticon.com/512/616/616408.png" alt="PawPromise Logo">
+      <h1>PawPromise</h1>
+    </div>
+
+    <nav>
+  <a href="index.html">Home</a>
+  <a href="adopt.html">Adopt</a>
+  <a href="rescue.html">Rescue</a>
+  <a href="volunteer.html">Volunteer</a>
+  <a href="map.html">Map</a>
+  <a href="stories.html">Stories</a>
+  <a href="donatio.html">Donate</a> 
+  <a href="file:///Users/sakshamsinghrathore/PAWPROMISE/FRONTEND/login.html">Login</a>
+</nav>
+
+  </header>
+
+  <section class="hero">
+    <h2>Every Paw Deserves a Tomorrow</h2>
+    <p>Join our mission to rescue, heal, and rehome animals in need.</p>
+    <a href="adopt.html">Meet Our Animals</a>
+  </section>
+
+  <section class="features">
+    <div class="feature-card">
+      <h3>🐾 Adopt</h3>
+      <p>Find your perfect furry companion and give them a loving home.</p>
+    </div>
+    <div class="feature-card">
+      <h3>💖 Rescue</h3>
+      <p>Support rescues through micro-donations or emergency aid.</p>
+    </div>
+    <div class="feature-card">
+      <h3>🗺️ Map</h3>
+      <p>Locate shelters and rescues near you with our interactive map.</p>
+    </div>
+    <div class="feature-card">
+      <h3>🤝 Volunteer</h3>
+      <p>Join our caring community to help animals recover and thrive.</p>
+    </div>
+    <div class="feature-card">
+      <h3>🍖 Food & Care</h3>
+      <p>Shop for trusted animal food brands and help us feed rescues.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 PawPromise | Built with ❤️ for animals</p>
+  </footer>
+
+  <script>
+    // Small animation for hero text
+    document.addEventListener('DOMContentLoaded', () => {
+      const hero = document.querySelector('.hero h2');
+      hero.style.opacity = 0;
+      hero.style.transition = 'opacity 1.5s ease';
+      setTimeout(() => hero.style.opacity = 1, 300);
+    });
+  </script>
+</body>
+</html>

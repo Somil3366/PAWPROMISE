@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Rescue & Sponsor - PawPromise</title>
+<style>
+body{margin:0;font-family:Poppins,sans-serif;background:#fff8f0;color:#333;}
+header{background:#83c5be;padding:15px 30px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 8px rgba(0,0,0,0.2);}
+header h1{color:#fff;font-size:24px;}
+nav a{color:#fff;text-decoration:none;margin:0 12px;font-weight:500;}
+nav a:hover{text-decoration:underline;}
+
+.hero{background:#f6ae2d;color:#fff;text-align:center;padding:50px 20px;border-radius:15px;margin:20px auto;max-width:1100px;box-shadow:0 2px 10px rgba(0,0,0,0.1);}
+.hero h2{margin:0;font-size:28px;}
+.hero p{margin-top:10px;font-size:18px;}
+
+main{padding:20px;max-width:1100px;margin:auto;display:flex;flex-direction:column;gap:40px;}
+.card{background:#fff;border-radius:20px;padding:20px;box-shadow:0 2px 10px rgba(0,0,0,0.1);}
+.card h2{margin-top:0;color:#83c5be;}
+button{background:#f6ae2d;color:#fff;border:none;padding:10px 16px;border-radius:20px;cursor:pointer;font-weight:600;margin:5px 5px 0 0;transition:all 0.2s;}
+button:hover{background:#ffb84d;transform:scale(1.05);}
+ul{list-style:none;padding:0;margin:0;}
+#leaderboard li{background:#f0f0f0;margin:5px 0;padding:10px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;transition:all 0.2s;}
+#leaderboard li:hover{background:#e0e0e0;}
+
+.animal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;}
+.animal-card{background:#fff;border-radius:15px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,0.1);transition:transform 0.2s;display:flex;flex-direction:column;}
+.animal-card:hover{transform:translateY(-5px);}
+.animal-card img{width:100%;height:180px;object-fit:cover;}
+.animal-card h3{margin:10px;padding:0 10px;color:#333;}
+.animal-card p{flex-grow:1;padding:0 10px 10px 10px;color:#555;font-size:14px;}
+.badge{display:inline-block;padding:3px 8px;margin:2px;border-radius:10px;font-size:12px;color:#fff;font-weight:600;}
+.badge.dog{background:#83c5be;}
+.badge.cat{background:#f6ae2d;}
+.badge.puppy{background:#ffb84d;color:#fff;}
+.badge.adult{background:#5e503f;color:#fff;}
+.progress-container{background:#eee;border-radius:10px;width:90%;height:15px;margin:10px auto;overflow:hidden;}
+.progress-bar{height:100%;border-radius:10px;background:#83c5be;width:0%;transition:width 0.5s;text-align:center;color:#fff;font-size:12px;line-height:15px;}
+
+footer{background:#5e503f;color:white;text-align:center;padding:20px;margin-top:40px;}
+footer a{color:#f6ae2d;text-decoration:none;margin:0 5px;}
+</style>
+</head>
+<body>
+
+<header>
+<h1>PawPromise</h1>
+ <nav>
+  <a href="index.html">Home</a>
+  <a href="adopt.html">Adopt</a>
+  <a href="rescue.html">Rescue</a>
+  <a href="volunteer.html">Volunteer</a>
+  <a href="map.html">Map</a>
+  <a href="stories.html">Stories</a>
+  <a href="donatio.html">Donate</a>
+  <a href="file:///Users/sakshamsinghrathore/PAWPROMISE/FRONTEND/login.html">Login</a>
+</nav>
+</header>
+
+<section class="hero">
+<h2>Help Save Lives Today</h2>
+<p>Every small contribution makes a huge difference for our rescued animals.</p>
+</section>
+
+<main>
+
+<section class="card">
+<h2>Rescued Animals</h2>
+<div class="animal-grid" id="animalGrid">
+  <!-- Animal cards will render here -->
+</div>
+</section>
+
+<section class="card">
+<h2>Leaderboard</h2>
+<ul id="leaderboard"></ul>
+</section>
+
+</main>
+
+<footer>
+<p>© 2025 PawPromise | Built with ❤️ for animals</p>
+<p>Follow us: 
+<a href="#">Facebook</a> | 
+<a href="#">Instagram</a> | 
+<a href="#">Twitter</a>
+</p>
+</footer>
+
+<script>
+const animals=[
+  {name:'Milo',type:'Dog',age:'Adult',img:'/Users/sakshamsinghrathore/Downloads/luna.jpg',goal:1000,funded:300},
+  {name:'Luna',type:'Cat',age:'Adult',img:'/Users/sakshamsinghrathore/Downloads/images.jpeg',goal:800,funded:450},
+  {name:'Buddy',type:'Dog',age:'Adult',img:'/Users/sakshamsinghrathore/Downloads/dog.webp',goal:1200,funded:700},
+  {name:'Cleo',type:'Cat',age:'Kitten',img:'/Users/sakshamsinghrathore/Downloads/cat2.jpeg',goal:600,funded:200}
+];
+
+function renderAnimals(){
+  const grid=document.getElementById('animalGrid');
+  grid.innerHTML='';
+  animals.forEach(a=>{
+    const div=document.createElement('div');
+    div.className='animal-card';
+    const progressPercent=Math.min(100,(a.funded/a.goal)*100);
+    div.innerHTML=`
+      <img src="${a.img}" alt="${a.name}">
+      <h3>${a.name}</h3>
+      <p><span class="badge ${a.type.toLowerCase()}">${a.type}</span> <span class="badge ${a.age.toLowerCase()}">${a.age}</span></p>
+      <div class="progress-container"><div class="progress-bar" style="width:${progressPercent}%">${progressPercent.toFixed(0)}%</div></div>
+      <button onclick="sponsorAnimal('${a.name}')">Sponsor ₹100</button>
+    `;
+    grid.appendChild(div);
+  });
+}
+
+function sponsorAnimal(name){
+  const animal=animals.find(a=>a.name===name);
+  if(!animal) return;
+  animal.funded+=100;
+  sponsorTask(name,100);
+  renderAnimals();
+}
+
+function sponsorTask(kind,amount){
+  const name=prompt(`Enter your name to sponsor ${kind} for ₹${amount}`);
+  if(!name) return;
+  const sponsors=JSON.parse(localStorage.getItem('sponsors')||'[]');
+  sponsors.push({name,kind,amount,date:new Date().toISOString()});
+  localStorage.setItem('sponsors',JSON.stringify(sponsors));
+  addLeaderboard(name,amount);
+  renderLeaderboard();
+  alert(`Thank you ${name} for sponsoring ${kind}!`);
+}
+
+function addLeaderboard(name,points){
+  const lb=JSON.parse(localStorage.getItem('leader')||'{}');
+  lb[name]=(lb[name]||0)+points;
+  localStorage.setItem('leader',JSON.stringify(lb));
+}
+
+function renderLeaderboard(){
+  const raw=JSON.parse(localStorage.getItem('leader')||'{}');
+  const arr=Object.keys(raw).map(n=>({name:n,points:raw[n]})).sort((a,b)=>b.points-a.points);
+  const el=document.getElementById('leaderboard');
+  el.innerHTML='';
+  if(!arr.length){el.innerHTML='<li>No sponsors yet</li>';return;}
+  arr.forEach(p=>{el.innerHTML+=`<li>${p.name}<span>₹${p.points}</span></li>`;});
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+  renderLeaderboard();
+  renderAnimals();
+});
+</script>
+
+</body>
+</html>
